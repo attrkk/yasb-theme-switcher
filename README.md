@@ -16,9 +16,6 @@ One command changes the palette and wallpaper everywhere at once.
 
 ![Sage green theme](4.png)
 
-## Themes
-
-My Theme, Your Lie In April, Sousou no Frieren, Tokyo Night, Gruvbox Material, Everforest Dark, Everforest Dark Soft, Kanagawa, Monochrome, Monochrome Light, Hokusai x Miku, Kirakira
 
 ## Supported apps
 
