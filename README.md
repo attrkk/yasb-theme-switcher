@@ -4,7 +4,7 @@ A PowerShell script that switches themes for [YASB](https://github.com/amnweb/ya
 
 I only wrote the switcher script. The themes, CSS and skins in the screenshots were made by other people (see Credits).
 
-About 70% of the script was written with Claude (an AI assistant). I tested it and set it up on my own PC.
+About 70% of the script was written with Claude. 
 
 ## Screenshots
 
