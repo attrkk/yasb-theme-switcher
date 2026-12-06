@@ -6,14 +6,11 @@ One command changes the palette and wallpaper everywhere at once.
 
 ## Screenshots
 
-| | |
-| --- | --- |
-| ![Theme 1](docs/screenshots/.docs/screenshots/1.png) | ![Theme 2](docs/screenshots/.docs/screenshots/2.png) |
-| ![Theme 3](docs/screenshots/.docs/screenshots/3.png) | ![Theme 4](docs/screenshots/.docs/screenshots/4.png) |
+(drag your 4 screenshots here, then delete this line)
 
 ## Themes
 
-My Theme, Your Lie In April, Sousou no Frieren, Tokyo Night, Gruvbox Material, Everforest Dark, Everforest Dark Soft, Kanagawa, Monochrome, Monochrome Light, Hokusai x Miku
+My Theme, Your Lie In April, Sousou no Frieren, Tokyo Night, Gruvbox Material, Everforest Dark, Everforest Dark Soft, Kanagawa, Monochrome, Monochrome Light, Hokusai x Miku, Kirakira
 
 ## Supported apps
 
