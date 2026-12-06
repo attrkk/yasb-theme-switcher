@@ -6,14 +6,13 @@ One command changes the palette and wallpaper everywhere at once.
 
 ## Screenshots
 
-![Night blue theme](Screenshot%202026-12-06%20164412.png)
+![Night blue theme](theme-night-blue.png)
 
 <details>
 <summary>More themes</summary>
 
-![Warm dark](Screenshot%202026-12-06%20163248.png)
-![Sage green](Screenshot%202026-12-06%20164654.png)
-![Fourth theme](Screenshot%202026-12-06%20171XXX.png)
+![Warm dark](theme-warm-dark.png)
+![Sage green](theme-sage-green.png)
 
 </details>
 
