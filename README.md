@@ -6,15 +6,10 @@ One command changes the palette and wallpaper everywhere at once.
 
 ## Screenshots
 
-![Night blue theme](theme-night-blue.png)
-
-<details>
-<summary>More themes</summary>
-
-![Warm dark](theme-warm-dark.png)
-![Sage green](theme-sage-green.png)
-
-</details>
+| | |
+| --- | --- |
+| ![Theme 1](docs/screenshots/.docs/screenshots/1.png) | ![Theme 2](docs/screenshots/.docs/screenshots/2.png) |
+| ![Theme 3](docs/screenshots/.docs/screenshots/3.png) | ![Theme 4](docs/screenshots/.docs/screenshots/4.png) |
 
 ## Themes
 
