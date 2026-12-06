@@ -6,7 +6,13 @@ One command changes the palette and wallpaper everywhere at once.
 
 ## Screenshots
 
-(drag your 4 screenshots here, then delete this line)
+![Terminal setup](1.png)
+
+![Night blue theme](2.png)
+
+![Theme picker](3.png)
+
+![Sage green theme](4.png)
 
 ## Themes
 
@@ -24,38 +30,4 @@ My Theme, Your Lie In April, Sousou no Frieren, Tokyo Night, Gruvbox Material, E
 | Discord | Colors |
 | Steam | Colors |
 | Windhawk | Mods and borders |
-| Nilesoft Shell | Context menu colors |
-| Telegram | Colors |
-| Wallpaper | Changed with each theme |
-
-## Requirements
-
-- Windows 11
-- PowerShell 7+
-- [YASB](https://github.com/amnweb/yasb)
-- The apps above (any that aren't installed should be skipped)
-
-## Install
-
-```powershell
-git clone https://github.com/attrkk/yasb-theme-switcher.git
-cd yasb-theme-switcher
-```
-
-Copy `switch-theme.ps1` into your YASB config folder, for example `C:\Users\<you>\.config\yasb`.
-
-## Usage
-
-```powershell
-# open the theme picker
-.\switch-theme.ps1 -Action pick
-
-# next / previous / random theme
-.\switch-theme.ps1 -Action next
-.\switch-theme.ps1 -Action prev
-.\switch-theme.ps1 -Action random
-```
-
-## License
-
-MIT
+| Nilesoft Shell |
