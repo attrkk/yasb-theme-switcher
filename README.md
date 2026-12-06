@@ -4,7 +4,7 @@ PowerShell theme switcher for [YASB](https://github.com/amnweb/yasb) that syncs 
 
 One command changes the palette and wallpaper everywhere at once.
 
-> **Note:** This repo only contains the theme **switcher script**. The app themes and CSS you see in the screenshots (Discord, Spotify, Steam, Zen, etc.) are not mine. They belong to their original creators, and you need to install them yourself.
+> **Note:** This repo only contains the theme **switcher script**. The color palettes, app themes and CSS you see in the screenshots (Discord, Spotify, Steam, Zen, etc.) are not mine. They belong to their original creators, and you need to install them yourself.
 
 ## Screenshots
 
@@ -16,9 +16,13 @@ One command changes the palette and wallpaper everywhere at once.
 
 ![Sage green theme](4.png)
 
-## Themes
+## Included palettes
 
-My Theme, Your Lie In April, Sousou no Frieren, Tokyo Night, Gruvbox Material, Everforest Dark, Everforest Dark Soft, Kanagawa, Monochrome, Monochrome Light, Hokusai x Miku, Kirakira
+These are color palettes based on existing themes. I did not make them. All credit goes to the original creators (see Credits).
+
+Your Lie In April, Sousou no Frieren, Tokyo Night, Gruvbox Material, Everforest Dark, Everforest Dark Soft, Kanagawa, Monochrome, Monochrome Light, Hokusai x Miku, Kirakira
+
+The script also has an empty "My Theme" slot you can edit with your own colors.
 
 ## Supported apps
 
@@ -95,7 +99,6 @@ Put your wallpapers in `C:\Users\<you>\Wallpapers\Theme`, with one folder per th
 
 | Theme | Folder name |
 | --- | --- |
-| My Theme | `My Theme` |
 | Your Lie In April | `your-lie-in-april` |
 | Sousou no Frieren | `Sousou-no-Frieren-theme` |
 | Tokyo Night | `Win11TokyoNight` |
@@ -110,7 +113,7 @@ Put your wallpapers in `C:\Users\<you>\Wallpapers\Theme`, with one folder per th
 
 The `_current` folder is managed by the script. YASB's wallpaper gallery reads from it, so don't put your own pictures there.
 
-The wallpapers themselves are not included in this repo. Use your own, and change the folder names in `$WallpaperFolders` at the top of `switch-theme.ps1` if you like.
+The wallpapers are not included in this repo and are not mine. Use your own, and change the folder names in `$WallpaperFolders` at the top of `switch-theme.ps1` if you like.
 
 ## Adding a theme
 
@@ -130,13 +133,15 @@ Add one more line, save, and the new theme shows up in the picker. To give it it
 
 ## Credits
 
-I only made the switcher script. The themes and styles it controls were made by others:
+I only made the switcher script. Everything it controls was made by others:
 
 - [YASB](https://github.com/amnweb/yasb) by amnweb (the bar)
 - [Spicetify](https://spicetify.app) for Spotify
 - [Vencord](https://vencord.dev) / Vesktop for Discord
 - [Millennium](https://steambrew.app) with the SpaceTheme skin for Steam
+- Color palettes: Tokyo Night (enkia), Gruvbox Material and Everforest (sainnhe), Kanagawa (rebelot), and the other themes by their original creators
+- Wallpapers belong to their original artists
 
 ## License
 
-MIT (this license covers the switcher script only, not the third-party themes)
+MIT (this license covers the switcher script only, not the third-party themes or wallpapers)
