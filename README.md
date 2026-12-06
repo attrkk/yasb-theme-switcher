@@ -91,7 +91,26 @@ If something doesn't change, read `switch-theme.log` in the same folder as the s
 
 ## Wallpapers
 
-Each theme uses a folder inside `C:\Users\<you>\Wallpapers\Theme`. A theme without an entry in `$WallpaperFolders` uses a folder named exactly like the theme. A random picture from that folder is set with each switch.
+Put your wallpapers in `C:\Users\<you>\Wallpapers\Theme`, with one folder per theme. A random picture from the theme's folder is set each time you switch.
+
+| Theme | Folder name |
+| --- | --- |
+| My Theme | `My Theme` |
+| Your Lie In April | `your-lie-in-april` |
+| Sousou no Frieren | `Sousou-no-Frieren-theme` |
+| Tokyo Night | `Win11TokyoNight` |
+| Gruvbox Material | `Material theme` |
+| Everforest Dark | `EverforestDarkSoft` |
+| Everforest Dark Soft | `EverforestDarkSoft` |
+| Kanagawa | `KanagawaWin11` |
+| Monochrome | `MonochromeWin11` |
+| Monochrome Light | `MonochromeWin11` |
+| Hokusai x Miku | `Katsushika-Hokusai-x-Miku-theme` |
+| Kirakira | `Kirakira` |
+
+The `_current` folder is managed by the script. YASB's wallpaper gallery reads from it, so don't put your own pictures there.
+
+The wallpapers themselves are not included in this repo. Use your own, and change the folder names in `$WallpaperFolders` at the top of `switch-theme.ps1` if you like.
 
 ## Adding a theme
 
