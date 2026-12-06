@@ -1,117 +1,131 @@
 # yasb-theme-switcher
 
-PowerShell theme switcher for [YASB](https://github.com/amnweb/yasb) that syncs color palettes and wallpapers across Windows Terminal, Zen Browser, Zed, Spotify, Discord, Steam, Windhawk, Nilesoft Shell, Telegram, and more.
+A PowerShell script that switches themes for [YASB](https://github.com/amnweb/yasb) and other apps at the same time. Pick a theme and the bar, terminal, browser, editor, Discord, Spotify, Steam and wallpaper all change together.
 
-One command changes the palette and wallpaper everywhere at once.
-
-> **Note:** This repo only contains the theme **switcher script**. The app themes and CSS you see in the screenshots (Discord, Spotify, Steam, Zen, etc.) are not mine. They belong to their original creators, and you need to install them yourself.
+I only wrote the switcher script. The themes, CSS and skins in the screenshots were made by other people (see Credits).
 
 ## Screenshots
 
 ![Terminal setup](1.png)
 
-![Night blue theme](2.png)
+![Night blue](2.png)
 
 ![Theme picker](3.png)
 
-![Sage green theme](4.png)
+![Sage green](4.png)
 
+## Setup
 
-## Supported apps
+**1. Install YASB**
 
-| App | What gets themed |
-| --- | --- |
-| YASB | Bar colors (`styles.css`, `yasb_colors.css`) |
-| Windows Terminal | Color scheme, tab bar and window frame |
-| Zen Browser | Browser theme |
-| Zed | Editor theme |
-| Spotify | Colors (through Spicetify) |
-| Discord | Colors (through Vencord / Vesktop) |
-| RustCord | Colors (uses the Discord theme file) |
-| Steam | Colors (SpaceTheme skin through Millennium) |
-| Windhawk | Mods and borders |
-| Nilesoft Shell | Context menu colors |
-| Telegram | Colors |
-| Kairos | Colors |
-| OpenMouse Desktop | Colors |
-| komorebi | Window border colors |
-| Windows apps | Light/dark mode (off by default) |
-| Wallpaper | Changed with each theme |
+Get it from [github.com/amnweb/yasb](https://github.com/amnweb/yasb) and make sure the bar works.
 
-Each app can be turned on or off with the `$Sync...` switches at the top of `switch-theme.ps1`.
+**2. Download this repo**
 
-## Requirements
-
-- Windows 11
-- PowerShell 7+
-- [YASB](https://github.com/amnweb/yasb)
-- The apps above (any that aren't installed should be skipped)
-- The app themes themselves (see Credits)
-
-## Install
+Click **Code > Download ZIP** at the top of this page and unzip it, or run:
 
 ```powershell
 git clone https://github.com/attrkk/yasb-theme-switcher.git
-cd yasb-theme-switcher
 ```
 
-Copy `switch-theme.ps1` into your YASB config folder, next to `styles.css`, for example `C:\Users\<you>\.config\yasb`.
+**3. Copy the script into your YASB folder**
 
-## Usage
+Copy `switch-theme.ps1` into your YASB config folder, next to `styles.css`. For example: `C:\Users\<you>\.config\yasb`
+
+**4. Check your `styles.css`**
+
+Your `styles.css` needs these 10 color variables inside `:root`, and the rest of the file should use them (like `var(--background)`):
+
+```css
+--background  --background2  --accent  --text  --accentText
+--hover  --mutedBG  --border  --redFlash  --subtext
+```
+
+On the first run the script finds them and makes a backup called `styles.css.bak`.
+
+**5. Run it**
 
 ```powershell
-# open the theme picker
-.\switch-theme.ps1 pick
-
-# next / previous / random theme
-.\switch-theme.ps1 next
-.\switch-theme.ps1 prev
-.\switch-theme.ps1 random
-
-# pick a theme by name (first theme whose name contains the text)
-.\switch-theme.ps1 tokyo
-
-# print all theme names
-.\switch-theme.ps1 list
+powershell -ExecutionPolicy Bypass -File switch-theme.ps1 pick
 ```
 
-Other commands:
+A picker window opens. Choose a theme and the bar changes.
 
-| Command | What it does |
-| --- | --- |
-| `borders` | Re-send the current komorebi border colors (after komorebi restarts) |
-| `check` | Troubleshooting report, also copied to the clipboard |
-| `telegram` | Open the Telegram theme file in Telegram (first-time setup) |
-| `windhawk` | Print every Windhawk color setting |
+**6. Add a button to the bar (optional)**
 
-If something doesn't change, read `switch-theme.log` in the same folder as the script.
+In your YASB `config.yaml`, add this widget, then add `theme_switcher` to the bar's widget list:
+
+```yaml
+theme_switcher:
+  type: "yasb.custom.CustomWidget"
+  options:
+    label: "<span>\uf1fc</span>"
+    class_name: "theme-widget"
+    callbacks:
+      on_left: 'exec powershell -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File C:\Users\<you>\.config\yasb\switch-theme.ps1 pick'
+      on_middle: 'exec powershell -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File C:\Users\<you>\.config\yasb\switch-theme.ps1 random'
+      on_right: 'exec powershell -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File C:\Users\<you>\.config\yasb\switch-theme.ps1 prev'
+```
+
+Left click opens the picker, middle click picks a random theme, right click goes back one.
+
+## Commands
+
+```powershell
+.\switch-theme.ps1 pick     # open the theme picker
+.\switch-theme.ps1 next     # next theme
+.\switch-theme.ps1 prev     # previous theme
+.\switch-theme.ps1 random   # random theme
+.\switch-theme.ps1 tokyo    # first theme with "tokyo" in the name
+.\switch-theme.ps1 list     # print all theme names
+.\switch-theme.ps1 check    # troubleshooting report
+```
+
+If something doesn't change, read `switch-theme.log` next to the script.
+
+## Other apps
+
+The script can also change these. You need the app installed, and for some of them its theme too:
+
+- Windows Terminal
+- Zen Browser
+- Zed
+- Spotify (through Spicetify)
+- Discord and RustCord (through Vencord / Vesktop)
+- Steam (SpaceTheme through Millennium)
+- Windhawk, Nilesoft Shell, Telegram
+- Kairos, OpenMouse Desktop
+- komorebi window borders
+- Wallpaper
+
+Anything not installed gets skipped. To turn one off, set its `$Sync...` switch to `$false` at the top of `switch-theme.ps1`.
+
+## Palettes
+
+Your Lie In April, Sousou no Frieren, Tokyo Night, Gruvbox Material, Everforest Dark, Everforest Dark Soft, Kanagawa, Monochrome, Monochrome Light, Hokusai x Miku
+
+These palettes are based on existing themes. I didn't make them.
 
 ## Wallpapers
 
-Put your wallpapers in `C:\Users\<you>\Wallpapers\Theme`, with one folder per theme. A random picture from the theme's folder is set each time you switch.
+Wallpapers go in `C:\Users\<you>\Wallpapers\Theme`, one folder per theme. A random picture from the folder is set every time you switch. Wallpapers are not included in this repo.
 
-| Theme | Folder name |
+| Theme | Folder |
 | --- | --- |
-| My Theme | `My Theme` |
 | Your Lie In April | `your-lie-in-april` |
 | Sousou no Frieren | `Sousou-no-Frieren-theme` |
 | Tokyo Night | `Win11TokyoNight` |
 | Gruvbox Material | `Material theme` |
-| Everforest Dark | `EverforestDarkSoft` |
-| Everforest Dark Soft | `EverforestDarkSoft` |
+| Everforest Dark / Soft | `EverforestDarkSoft` |
 | Kanagawa | `KanagawaWin11` |
-| Monochrome | `MonochromeWin11` |
-| Monochrome Light | `MonochromeWin11` |
+| Monochrome / Light | `MonochromeWin11` |
 | Hokusai x Miku | `Katsushika-Hokusai-x-Miku-theme` |
-| Kirakira | `Kirakira` |
 
-The `_current` folder is managed by the script. YASB's wallpaper gallery reads from it, so don't put your own pictures there.
+You can change the folder names in `$WallpaperFolders` at the top of the script.
 
-The wallpapers themselves are not included in this repo. Use your own, and change the folder names in `$WallpaperFolders` at the top of `switch-theme.ps1` if you like.
+## Adding a palette
 
-## Adding a theme
-
-Themes are one line each in the table near the top of `switch-theme.ps1`:
+Each palette is one line in the table near the top of `switch-theme.ps1`:
 
 ```
 Name|background|background2|accent|text|accentText|hover|mutedBG|border|redFlash|subtext
@@ -123,17 +137,16 @@ For example:
 Nord|#2e3440|#3b4252|#88c0d0|#eceff4|#2e3440|#4c566a|#3b4252|#434c5e|#bf616a|#d8dee9
 ```
 
-Add one more line, save, and the new theme shows up in the picker. To give it its own wallpaper folder, add a line to `$WallpaperFolders`.
+Add a line, save, and it shows up in the picker.
 
 ## Credits
 
-I only made the switcher script. The themes and styles it controls were made by others:
-
-- [YASB](https://github.com/amnweb/yasb) by amnweb (the bar)
+- [YASB](https://github.com/amnweb/yasb) by amnweb
 - [Spicetify](https://spicetify.app) for Spotify
-- [Vencord](https://vencord.dev) / Vesktop for Discord
-- [Millennium](https://steambrew.app) with the SpaceTheme skin for Steam
+- [Vencord](https://vencord.dev) and Vesktop for Discord
+- [Millennium](https://steambrew.app) and the SpaceTheme skin for Steam
+- The palettes, app themes and wallpapers belong to their original creators
 
 ## License
 
-MIT (this license covers the switcher script only, not the third-party themes)
+MIT, for the switcher script only.
